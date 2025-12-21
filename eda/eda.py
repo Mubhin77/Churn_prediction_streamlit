@@ -65,7 +65,7 @@ def load_data():
 df = load_data()
 
 # Title and intro
-st.title("📊 Customer Churn Analysis Dashboard")
+st.title("Customer Churn Analysis Dashboard")
 st.markdown("### Exploratory Data Analysis with Interactive Visualizations")
 st.markdown("---")
 
@@ -74,12 +74,12 @@ st.sidebar.title("Navigation")
 st.sidebar.markdown("Explore different aspects of customer churn")
 
 pages = [
-    "🏠 Overview",
-    "👥 Demographics",
-    "💼 Services & Contract",
-    "💰 Financial Analysis",
-    "⏱️ Tenure Analysis",
-    "🔍 Correlation Insights"
+    "Overview",
+    "Demographics",
+    "Services & Contract",
+    "Financial Analysis",
+    "Tenure Analysis",
+    "Correlation Insights"
 ]
 
 selected_page = st.sidebar.radio("Select Analysis:", pages)
@@ -91,8 +91,8 @@ COLORS = {
 }
 
 # ==================== OVERVIEW PAGE ====================
-if selected_page == "🏠 Overview":
-    st.header("📈 Dataset Overview")
+if selected_page == "Overview":
+    st.header("Dataset Overview")
     
     # Key Metrics
     col1, col2, col3, col4 = st.columns(4)
@@ -105,7 +105,7 @@ if selected_page == "🏠 Overview":
     with col1:
         st.metric("Total Customers", f"{total_customers:,}")
     with col2:
-        st.metric("Churned Customers", f"{churned:,}", delta=f"-{churn_rate:.1f}%", delta_color="inverse")
+        st.metric("Churned Customers", f"{churned:,}", delta=f"-{churn_rate:.1f}%")
     with col3:
         st.metric("Retained Customers", f"{retained:,}", delta=f"{100-churn_rate:.1f}%")
     with col4:
@@ -146,10 +146,10 @@ if selected_page == "🏠 Overview":
     
     # Insights
     st.markdown("---")
-    st.markdown("### 💡 Key Insights")
+    st.markdown("### Key Insights")
     st.markdown(f"""
     <div class="insight-box">
-    <strong>📊 Churn Overview:</strong><br>
+    <strong>Churn Overview:</strong><br>
     • Out of <strong>{total_customers:,}</strong> customers, <strong>{churned}</strong> have churned ({churn_rate:.1f}%)<br>
     • The retention rate stands at <strong>{100-churn_rate:.1f}%</strong><br>
     • This indicates {'a healthy retention rate' if churn_rate < 20 else 'room for improvement in retention strategies'}
@@ -158,7 +158,7 @@ if selected_page == "🏠 Overview":
     
     # Sample data
     st.markdown("---")
-    st.subheader("📋 Sample Data Preview")
+    st.subheader("Sample Data Preview")
     st.dataframe(df.head(10),width='stretch')
     
     # Dataset info
@@ -172,8 +172,8 @@ if selected_page == "🏠 Overview":
         st.metric("Missing Values", df.isnull().sum().sum())
 
 # ==================== DEMOGRAPHICS PAGE ====================
-elif selected_page == "👥 Demographics":
-    st.header("👥 Customer Demographics Analysis")
+elif selected_page == "Demographics":
+    st.header("Customer Demographics Analysis")
     
     col1, col2 = st.columns(2)
     
@@ -243,7 +243,7 @@ elif selected_page == "👥 Demographics":
     
     # Insights
     st.markdown("---")
-    st.markdown("### 💡 Key Insights")
+    st.markdown("### Key Insights")
     
     insights = []
     
@@ -268,8 +268,8 @@ elif selected_page == "👥 Demographics":
     """, unsafe_allow_html=True)
 
 # ==================== SERVICES & CONTRACT PAGE ====================
-elif selected_page == "💼 Services & Contract":
-    st.header("💼 Services & Contract Analysis")
+elif selected_page == "Services & Contract":
+    st.header("Services & Contract Analysis")
     
     col1, col2 = st.columns(2)
     
@@ -374,8 +374,8 @@ elif selected_page == "💼 Services & Contract":
         """, unsafe_allow_html=True)
 
 # ==================== FINANCIAL ANALYSIS PAGE ====================
-elif selected_page == "💰 Financial Analysis":
-    st.header("💰 Financial Analysis")
+elif selected_page == "Financial Analysis":
+    st.header("Financial Analysis")
     
     # Key Financial Metrics
     col1, col2, col3, col4 = st.columns(4)
@@ -419,36 +419,13 @@ elif selected_page == "💰 Financial Analysis":
         st.pyplot(fig)
         plt.close()
         
-        # Box Plot
-        # with col2:
-        #     st.subheader("Monthly Charges Comparison")
-        #     fig, ax = plt.subplots(figsize=(8, 6))
-        #     df.boxplot(column='MonthlyCharges', by='Churn', ax=ax, 
-        #                patch_artist=True, boxprops=dict(facecolor='lightblue'))
-        #     ax.set_xlabel('Churn Status', fontsize=12, fontweight='bold')
-        #     ax.set_ylabel('Monthly Charges ($)', fontsize=12, fontweight='bold')
-        #     ax.set_title('Monthly Charges by Churn Status', fontsize=14, fontweight='bold')
-        #     plt.suptitle('')
-        #     st.pyplot(fig)
-        #     plt.close()
-    
+        
     st.markdown("---")
     
     # Total Charges Analysis
     col1 = st.columns(1)
     
-    # if 'TotalCharges' in df.columns:
-    #     with col1:
-    #         st.subheader("Total Charges vs Churn")
-    #         fig, ax = plt.subplots(figsize=(8, 6))
-    #         df.boxplot(column='TotalCharges', by='Churn', ax=ax,
-    #                    patch_artist=True, boxprops=dict(facecolor='lightcoral'))
-    #         ax.set_xlabel('Churn Status', fontsize=12, fontweight='bold')
-    #         ax.set_ylabel('Total Charges ($)', fontsize=12, fontweight='bold')
-    #         ax.set_title('Total Charges by Churn Status', fontsize=14, fontweight='bold')
-    #         plt.suptitle('')
-    #         st.pyplot(fig)
-    #         plt.close()
+   
     
     if 'MonthlyCharges' in df.columns:
         # with col1:
@@ -473,7 +450,7 @@ elif selected_page == "💰 Financial Analysis":
     
     # Insights
     st.markdown("---")
-    st.markdown("### 💡 Key Insights")
+    st.markdown("### Key Insights")
     
     if 'MonthlyCharges' in df.columns:
         diff = avg_monthly_churned - avg_monthly_retained
@@ -489,8 +466,8 @@ elif selected_page == "💰 Financial Analysis":
         """, unsafe_allow_html=True)
 
 # ==================== TENURE ANALYSIS PAGE ====================
-elif selected_page == "⏱️ Tenure Analysis":
-    st.header("⏱️ Customer Tenure Analysis")
+elif selected_page == "Tenure Analysis":
+    st.header("Customer Tenure Analysis")
     
     if 'tenure' in df.columns:
         # Tenure distribution
@@ -532,22 +509,10 @@ elif selected_page == "⏱️ Tenure Analysis":
         st.pyplot(fig)
         plt.close()
         
-        # # Box plot
-        # with col2:
-        #     st.subheader("Tenure Comparison")
-        #     fig, ax = plt.subplots(figsize=(8, 6))
-        #     df.boxplot(column='tenure', by='Churn', ax=ax,
-        #                patch_artist=True, boxprops=dict(facecolor='lightyellow'))
-        #     ax.set_xlabel('Churn Status', fontsize=12, fontweight='bold')
-        #     ax.set_ylabel('Tenure (months)', fontsize=12, fontweight='bold')
-        #     ax.set_title('Tenure Distribution by Churn', fontsize=14, fontweight='bold')
-        #     plt.suptitle('')
-        #     st.pyplot(fig)
-        #     plt.close()
-     
+   
         # Insights
         st.markdown("---")
-        st.markdown("### 💡 Key Insights")
+        st.markdown("### Key Insights")
         
         first_year_churn = tenure_range_churn.iloc[0]
         
@@ -561,8 +526,8 @@ elif selected_page == "⏱️ Tenure Analysis":
         """, unsafe_allow_html=True)
 
 # ==================== CORRELATION INSIGHTS PAGE ====================
-elif selected_page == "🔍 Correlation Insights":
-    st.header("🔍 Correlation & Relationship Analysis")
+elif selected_page == "Correlation Insights":
+    st.header("Correlation & Relationship Analysis")
     
     # Prepare numeric data for correlation
     numeric_df = df.copy()
@@ -695,7 +660,7 @@ elif selected_page == "🔍 Correlation Insights":
     
     # Insights
     st.markdown("---")
-    st.markdown("### 💡 Key Insights")
+    st.markdown("### Key Insights")
     
     top_negative = churn_corr.idxmin()
     top_negative_val = churn_corr.min()
@@ -721,7 +686,7 @@ Navigation tips:
 """)
 
 st.sidebar.markdown("---")
-st.sidebar.markdown("### 📌 About")
+st.sidebar.markdown("### About")
 st.sidebar.markdown(f"""
 **Dataset:** {len(df):,} customers loaded from CSV
 """)
